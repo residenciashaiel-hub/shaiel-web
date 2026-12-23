@@ -40,6 +40,7 @@ export interface FaqItem {
 export const SITE_CONFIG = {
   name: "Residencia Shaiel",
   shortName: "SHAIEL",
+  url: "https://shaiel-web.vercel.app",
   tagline: "Residencia de larga estadía y centro de día",
   slogan: "Cuidado, contención y calidad de vida",
   sloganSub: "para quienes más querés",
@@ -80,6 +81,7 @@ export const SITE_CONFIG = {
   media: {
     logo: "/images/Shaiel%20logo.png",
     banner: "/images/galeria/Banner%20-%20Versi%C3%B3n02.jpg",
+    ogBanner: "/images/og-banner.jpg",
     tourVideo: "/images/galeria/20261221_205705.mp4",
     tourVideoPoster: "/images/galeria/20261221_205347.jpg",
   },

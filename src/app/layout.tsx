@@ -15,10 +15,10 @@ const lora = Lora({
   weight: ["500", "600", "700"],
 });
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? SITE_CONFIG.url;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
+  metadataBase: new URL(SITE_URL),
   title: `${SITE_CONFIG.name} | Residencia de Adultos Mayores y Centro de Día en Neuquén`,
   description: SITE_CONFIG.description,
   keywords: [
@@ -31,19 +31,30 @@ export const metadata: Metadata = {
     "estadía transitoria adultos mayores",
     "enfermería 24 hs Neuquén",
   ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
+    url: SITE_URL,
+    siteName: SITE_CONFIG.name,
     title: `${SITE_CONFIG.name} — ${SITE_CONFIG.slogan}`,
     description: SITE_CONFIG.description,
     locale: "es_AR",
     type: "website",
     images: [
       {
-        url: SITE_CONFIG.media.banner,
-        width: 1200,
-        height: 630,
+        url: SITE_CONFIG.media.ogBanner,
+        width: 1177,
+        height: 540,
         alt: `${SITE_CONFIG.name} - ${SITE_CONFIG.slogan}`,
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_CONFIG.name} — ${SITE_CONFIG.slogan}`,
+    description: SITE_CONFIG.description,
+    images: [SITE_CONFIG.media.ogBanner],
   },
   icons: {
     icon: SITE_CONFIG.media.logo,
@@ -55,6 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: SITE_CONFIG.name,
+    url: SITE_URL,
+    image: `${SITE_URL}${SITE_CONFIG.media.ogBanner}`,
     description: SITE_CONFIG.description,
     slogan: `${SITE_CONFIG.slogan} ${SITE_CONFIG.sloganSub}`,
     telephone: "+5492995299747",
